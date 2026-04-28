@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <div id="bg-animation"></div>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <div class="app">
+        <div class="header">
+            <img src="logo.png" class="app-logo" alt="Logo">
+            <h1 class="title">Weather</h1>
+        </div>
+
+        <div class="search">
+            <input id="cityInput" placeholder="Search city..." />
+            <button onclick="getWeatherByCity()">🔍</button>
+        </div>
+
+        <div class="card">
+            <h2 id="city">Detecting location...</h2>
+            <img id="icon">
+            <h1 id="temp">--°</h1>
+            <p id="desc">---</p>
+
+            <div class="stats">
+                <div><span>Feels Like</span>
+                    <p id="feelsLike">--°</p>
+                </div>
+                <div><span>Humidity</span>
+                    <p id="humidity">--%</p>
+                </div>
+                <div><span>Rain</span>
+                    <p id="rain">--%</p>
+                </div>
+                <div><span>Wind</span>
+                    <p id="wind">-- km/h</p>
+                </div>
+                <div><span>UV Index</span>
+                    <p id="uvIndex">--</p>
+                </div>
+                <div><span>AQI (US)</span>
+                    <p id="aqi">--</p>
+                </div>
+                <div><span>Sunrise</span>
+                    <p id="sunrise">--:--</p>
+                </div>
+                <div><span>Sunset</span>
+                    <p id="sunset">--:--</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="forecast-buttons">
+            <button onclick="openModal('hourly')">Hourly Forecast</button>
+            <button onclick="openModal('daily')">7-Day Forecast</button>
+        </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="forecastModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Forecast</h2>
+            <div class="forecast" id="modalForecastContent"></div>
+        </div>
+    </div>
+
+    <audio id="sound"></audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

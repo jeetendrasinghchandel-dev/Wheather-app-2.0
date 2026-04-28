@@ -1,0 +1,356 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.8s ease;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+body.dark {
+    background: linear-gradient(-45deg, #141E30, #243B55, #0f2027, #203a43);
+    background-size: 400% 400%;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.app {
+    width: 95%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(14px);
+    border-radius: 25px;
+    padding: 20px;
+    color: white;
+    margin: auto;
+    animation: slideUp 0.8s ease, glowBreath 4s infinite alternate;
+}
+
+@keyframes glowBreath {
+    from { box-shadow: 0 0 10px rgba(255,255,255,0.1); }
+    to { box-shadow: 0 0 30px rgba(255,255,255,0.5); }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.app-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    animation: floatTilt 4s ease-in-out infinite;
+}
+
+@keyframes floatTilt {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+.title {
+    text-align: center;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+}
+
+.search button {
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.search button:hover {
+    animation: jelly 0.6s ease;
+    background: #e0e0e0;
+}
+
+@keyframes jelly {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.25, 0.75); }
+  40% { transform: scale(0.75, 1.25); }
+  50% { transform: scale(1.15, 0.85); }
+  65% { transform: scale(0.95, 1.05); }
+  75% { transform: scale(1.05, 0.95); }
+  100% { transform: scale(1, 1); }
+}
+
+.card {
+    text-align: center;
+}
+
+.card img {
+    width: 100px;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px 5px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.stats div {
+    text-align: center;
+}
+
+.stats span {
+    font-size: 0.75em;
+    opacity: 0.8;
+    white-space: nowrap;
+}
+
+.stats p {
+    font-size: 0.9em;
+    font-weight: bold;
+    margin-top: 3px;
+}
+
+.forecast {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin-top: 10px;
+}
+
+.forecast div {
+    min-width: 70px;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 10px;
+    border-radius: 12px;
+    text-align: center;
+    opacity: 0;
+    animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.forecast-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.forecast-buttons button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    font-weight: bold;
+    transition: transform 0.2s ease, background 0.2s ease;
+    backdrop-filter: blur(5px);
+}
+
+.forecast-buttons button:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: rgba(20, 30, 48, 0.95);
+    border-radius: 20px;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    color: white;
+    text-align: center;
+    position: relative;
+    animation: popIn 0.3s ease-out;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    transform: scale(1.2);
+    color: #ff4c4c;
+}
+
+#modalForecastContent {
+    margin-top: 15px;
+    padding-bottom: 10px;
+}
+
+.theme-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    border: none;
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.theme-btn:hover {
+    animation: jelly 0.6s ease;
+    background: rgba(255,255,255,0.8);
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* Background Animations */
+#bg-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.sun {
+    position: absolute;
+    top: 10%;
+    right: 15%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #ffd700 30%, transparent 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 80px #ffd700, 0 0 150px #ff8c00;
+    animation: drift 20s linear infinite alternate, spin 30s linear infinite;
+    opacity: 0.85;
+}
+
+.moon {
+    position: absolute;
+    top: 15%;
+    left: 10%;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #d3d3d3 60%, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(255, 255, 255, 0.9);
+    animation: driftSlow 25s linear infinite alternate;
+    opacity: 0.95;
+}
+
+.moon::after {
+    content: '';
+    position: absolute;
+    top: 20px; left: 25px;
+    width: 15px; height: 15px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    box-shadow: 30px 15px 0 -2px rgba(0,0,0,0.1), 15px 40px 0 -4px rgba(0,0,0,0.1);
+}
+
+@keyframes drift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-60px, 40px); }
+}
+
+@keyframes driftSlow {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, -30px); }
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
